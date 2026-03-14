@@ -1,127 +1,161 @@
-# My Little Guarded Horn Clauses Compiler Construction Project
+My Little Guarded Horn Clauses Compiler
+=======================================
 
-## Overview
+Overview
+--------
 
-This project aims to implement a tiny compier for Guarded Horn Clauses (GHC).
+This project aims to implement a tiny compiler for [Guarded Horn Clauses (GHC)](https://en.wikipedia.org/w/index.php?title=Guarded_Horn_Clauses).
 
-Currently, this is written in SWI-Prolog and C++ (I hope this will be a self-hosting compiler in future).
+Currently, it is written in SWI-Prolog and C++ (and may become self-hosting in the future).
 
 GHC is a logic programming language used in artificial intelligence and knowledge representation.
 
-The compiler translates GHC code into an intermediate representation (GIR - GHC Intermediate Representation) and further converts it to executable C++ code.
+The compiler translates GHC code into an intermediate representation (GIR: GHC Intermediate Representation), and then converts GIR into executable C++ code.
 
-GIR is almost WAM(Warren't Abstract Machine), but not same because GHC is comitted choise language.
+GIR is a custom intermediate representation defined for Guarded Horn Clauses, based on Warren's Abstract Machine (WAM).
 
-## Project Structure
+Repository Layout
+-----------------
 
-This repository contains following files:
+This repository contains the following files:
 
-- `sample/*.ghc`: Sample GHC code files for testing and experimentation.
-- `Makefile`: Makefile to compile the sample GHC files and generate executable output.
-- `ghc_to_gir.pl`: GHC to GIR translator written in Prolog.
-- `gir_to_cc.pl`: GIR to C++ translator written in Prolog.
-- `kvs.pl`: Utility predicates file used in ghc_to_gir.pl and gir_to_cc.pl.
+- `ghc_to_gir.pl`: GHC-to-GIR translator written in Prolog.
+- `gir_to_cc.pl`: GIR-to-C++ translator written in Prolog.
+- `kvs.pl`: Utility predicates used in `ghc_to_gir.pl` and `gir_to_cc.pl`.
+- `builtin.ghc`: Built-in predicates.
+- `builtin.gir`: Precompiled intermediate representation for built-ins.
+- `sample/*.ghc`: Sample GHC programs for testing and experimentation.
 
-`include/*.h` are header files for VM implementation:
+`include/*.h` contains header files for the VM implementation:
 
 - `include/ghc.h`: Main header file.
-- `include/ghc_tags.h`: Defines tag constants.
+- `include/ghc_tags.h`: Tag constants.
 - `include/ghc_symbols.h`: Symbol (atom) table.
 - `include/ghc_tagutils.h`: Utilities for tagged pointer/value operations.
 - `include/ghc_vm.h`: VM implementation.
 - `include/ghc_vm_ops.h`: Basic VM operations (GIR implementation).
-- `include/ghc_dumpdot.h`: Dumps VM registers/heap to a dot file.
+- `include/ghc_dumpdot.h`: Dumps VM registers/heap to a DOT file.
 
-## Requirements
+Requirements
+------------
 
-- SWI-Prolog: Install SWI-Prolog to execute the Prolog-based translators.
-- C++ Compiler (g++): Required to compile the generated C++ code.
+- SWI-Prolog (`swipl`)
+- g++ (C++11 compatible)
+- GNU Make
 
-## Getting Started
+Quick Start
+-----------
 
-1. Install SWI-Prolog and g++ on your system.
+1. Build samples:
 
-2. Clone this repository and navigate to the project directory.
+   ```shell
+   make
+   ```
 
-3. Type `make` in the terminal. This will perform the following tasks:
-   - Convert GHC files in `sample/` to GIR files.
-   - Translate GIR files to C++ code.
-   - Generate executable files from the C++ code.
+2. Build artifacts:
+   - `sample/*.gir`: generated intermediate code
+   - `sample/*.cc`: generated C++ code
+   - `sample/<name>`: compiled executables
 
-4. Find the generated GIR files in `sample/` with a '.gir' extension.
-   Find the compiled executables in `sample/` without any extension.
+3. Run examples:
 
-## Limitation
+   ```shell
+   ./sample/hello world
+   ./sample/primes 100
+   ./sample/collatz 10 11 12
+   ```
 
-This is my personal hobby project.
+Main Build Flow
+---------------
 
-- Translators lack error detection and error reporting.
-- Garbage collections not implemented yet.
+For each sample target, `make` performs:
 
-## Samples
+1) `.ghc` -> `.gir` via `ghc_to_gir.pl`
+2) `.gir` -> `.cc` via `gir_to_cc.pl`
+3) `.cc` -> executable via `g++`
 
-`make` compiles these sample codes.
+Current Limitations
+-------------------
+
+- Error detection/reporting is still minimal in the translators.
+- Garbage collection is not implemented in the VM runtime yet.
+
+Suggested Developer Workflow
+----------------------------
+
+- Edit `sample/*.ghc` or compiler/runtime sources.
+- Regenerate outputs with `make`.
+- If the build fails, verify toolchain availability first:
+
+  ```shell
+  swipl --version
+  g++ --version
+  ```
+
+Samples
+-------
 
 ### sample/hello.ghc
 
 Usage: `hello [args]`
 
-Description: Prints "Hello" followed by all arguments.
+Description: Prints `Hello` followed by all arguments.
 
 Example:
 
 ```shell
 $ ./hello world
-Hello world 
+Hello world
 ```
 
 ### sample/hanoi.ghc
 
 Usage: `hanoi <N>`
 
-Description: Solves the Towers of Hanoi puzzle for N disks.
+Description: Solves the Towers of Hanoi puzzle for `N` disks.
 
 ### sample/primes.ghc
 
-usage: `primes <N>`
+Usage: `primes <N>`
 
-Description: Displays prime numbers up to N.
+Description: Displays prime numbers up to `N`.
 
 ### sample/queen.ghc
 
 Usage: `queen <N>`
 
-Description: Display all solutions of N-queens problem.
+Description: Displays all solutions to the N-queens problem.
 
 ### sample/qsort.ghc
 
 Usage: `qsort <Numbers...>`
 
-Description: Display quicksort results. All arguments must be integer numbers.
+Description: Displays quicksort results. All arguments must be integers.
 
 ### sample/fibonacci.ghc
 
 Usage: `fibonacci <Max>`
 
-Description: Display Fibonacci sequence up to `Max`.
+Description: Displays the Fibonacci sequence up to `Max`.
 
 ### sample/tarai.ghc
 
 Usage: `tarai <X> <Y> <Z>`
 
-Description: Benchmark for the `tarai` function. More information: [Tak_(function)](https://en.wikipedia.org/wiki/Tak_(function)).
+Description: Benchmark for the `tarai` function.
+More information: [Tak (function)](https://en.wikipedia.org/wiki/Tak_(function)).
 
 ### sample/tarai_reordered.ghc
 
-usage: tarai_reordered <X> <Y> <Z>
+Usage: `tarai_reordered <X> <Y> <Z>`
 
-Description: Same as sample/tarai.ghc, but with many suspend/resume due to predicate call order contrary to evaluation order.
+Description: Same as `sample/tarai.ghc`, but with more suspend/resume behavior due to predicate call order relative to evaluation order.
 
 ### sample/test.ghc
 
 Usage: `test`
 
-Description: Contains miscellaneous test codes, primarily for experimentation purposes.
+Description: Miscellaneous test code, primarily for experimentation.
 
 ### sample/collatz.ghc
 
@@ -131,8 +165,8 @@ Description: Collatz conjecture calculator.
 
 Example:
 
-```
-$ sample/collatz 10 11 12 13 14 15
+```shell
+$ ./sample/collatz 10 11 12 13 14 15
 10,5,16,8,4,2,1
 11,34,17,52,26,13,40,20,10,5,16,8,4,2,1
 12,6,3,10,5,16,8,4,2,1
@@ -141,12 +175,15 @@ $ sample/collatz 10 11 12 13 14 15
 15,46,23,70,35,106,53,160,80,40,20,10,5,16,8,4,2,1
 ```
 
-## In Future...
+Future Directions
+-----------------
 
-- Add indexing operations to GIR such as 'switch-on-xxx' in WAM.
-- Support multithreading.
-- Implement garbage collection.
+- Better diagnostics and compile-time error messages.
+- WAM-style indexing operations (e.g., switch-on-xxx equivalents).
+- Improved concurrency support.
+- Garbage collector implementation.
 
-## License
+License
+-------
 
 MIT License.
