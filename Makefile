@@ -13,7 +13,19 @@ TARGETS=sample/hello sample/test sample/tarai sample/tarai_reordered \
 	sample/primes sample/hanoi sample/queen sample/qsort sample/fibonacci \
 	sample/microkanren sample/collatz
 
-all:: $(TARGETS)
+.PHONY: all clean check-tools
+
+check-tools::
+	@command -v swipl >/dev/null 2>&1 || { \
+		echo "error: swipl not found. Please install SWI-Prolog."; \
+		exit 127; \
+	}
+	@command -v $(CXX) >/dev/null 2>&1 || { \
+		echo "error: $(CXX) not found. Please install a C++ compiler."; \
+		exit 127; \
+	}
+
+all:: check-tools $(TARGETS)
 
 clean::
 	rm -f $(TARGETS)
