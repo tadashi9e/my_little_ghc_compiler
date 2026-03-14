@@ -234,10 +234,6 @@ translate1(Ctx, set_constant(C, Ai), set_constant(Cc, A)) :-
     always_success(to_constant(Ctx, C, Cc)), to_reg(Ai, A).
 translate1(Ctx, get_constant(C, Ai), get_constant(Cc, A)) :-
     always_success(to_constant(Ctx, C, Cc)), to_reg(Ai, A).
-translate1(_, check_nil(Ai), check_nil(A)) :- to_reg(Ai, A).
-translate1(_, out_nil(Ai), out_nil(A)) :- to_reg(Ai, A).
-translate1(_, set_nil(Ai), set_nil(A)) :- to_reg(Ai, A).
-translate1(_, get_nil(Ai), get_nil(A)) :- to_reg(Ai, A).
 translate1(Ctx, read_structure(F / N), read_structure(atom(AtomID))) :-
     append_atom(Ctx, F / N, AtomID).
 translate1(Ctx, write_structure(F / N), write_structure(atom(AtomID))) :-
