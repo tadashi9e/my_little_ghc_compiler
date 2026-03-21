@@ -43,6 +43,20 @@ Requirements
 - g++ (C++11 compatible)
 - GNU Make
 
+Example (Ubuntu/Debian):
+
+```bash
+sudo apt update
+sudo apt install -y swi-prolog g++
+swipl --version
+g++ --version
+```
+
+I tested on:
+
+- SWI-Prolog version 9.0.4 for x86_64-linux
+- g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+
 Quick Start
 -----------
 
