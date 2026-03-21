@@ -77,6 +77,18 @@ label(report_results/2).
 label(report_results/3).
   goal(report_results/3).
   requires(12).
+  try_guard_else(label(report_results/3-2)).
+  % head(report_results(Os-Os2,[],_)).
+    check_structure((-)/2,reg(in,1)).
+      read_variable(reg(x,4)).
+      read_variable(reg(x,5)).
+    check_nil(reg(in,2)).
+  % guard(true).
+  activate.
+  % body(Os=Os2).
+    get_value(reg(x,5),reg(x,4)).
+  proceed.
+label(report_results/3-2).
   try_guard_else_suspend.
   % head(report_results(Os-Os2,[X|Xs],N)).
     check_structure((-)/2,reg(in,1)).

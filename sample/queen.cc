@@ -2497,7 +2497,7 @@ void module(VM::ptr vm, Program* prog) {
       MACRO_par(2,4);
       MACRO_out_value(reg::y(2),reg::out(1));
       MACRO_out_value(reg::y(3),reg::out(2));
-      MACRO_spawn(284,276,atom(127));  // spawn(go/2)
+      MACRO_spawn(285,276,atom(127));  // spawn(go/2)
     case 276:  // return_from_spawn(go/2)
       MACRO_par(1,5);
       MACRO_out_variable(reg::y(4),reg::out(1));
@@ -2545,6 +2545,15 @@ void module(VM::ptr vm, Program* prog) {
     case 280:  // report_results/3
       MACRO_goal(280,atom(131));
       MACRO_requires(12);
+      MACRO_try_guard_else(281);
+      MACRO_check_structure(atom(92),reg::in(1));
+      MACRO_read_variable(reg::x(4));
+      MACRO_read_variable(reg::x(5));
+      MACRO_check_nil(reg::in(2));
+      MACRO_activate;
+      MACRO_get_value(reg::x(5),reg::x(4));
+      MACRO_proceed;
+    case 281:  // report_results/3-2
       MACRO_try_guard_else_suspend;
       MACRO_check_structure(atom(92),reg::in(1));
       MACRO_read_variable(reg::x(4));
@@ -2559,13 +2568,13 @@ void module(VM::ptr vm, Program* prog) {
       MACRO_write_variable(reg::x(7));
       MACRO_out_value(reg::x(8),reg::out(2));
       MACRO_out_value(reg::in(3),reg::out(3));
-      MACRO_spawn(283,281,atom(132));  // spawn(report1/3)
-    case 281:  // return_from_spawn(report1/3)
+      MACRO_spawn(284,282,atom(132));  // spawn(report1/3)
+    case 282:  // return_from_spawn(report1/3)
       MACRO_par(2,9);
       MACRO_out_value(reg::in(3),reg::out(1));
       MACRO_out_variable(reg::y(4),reg::out(2));
-      MACRO_spawn(223,282,atom(43));  // spawn(__inc__/2)
-    case 282:  // return_from_spawn(__inc__/2)
+      MACRO_spawn(223,283,atom(43));  // spawn(__inc__/2)
+    case 283:  // return_from_spawn(__inc__/2)
       MACRO_tail(3,9);
       MACRO_out_structure(atom(92),reg::out(1));
       MACRO_write_value(reg::x(7));
@@ -2573,8 +2582,8 @@ void module(VM::ptr vm, Program* prog) {
       MACRO_out_value(reg::x(6),reg::out(2));
       MACRO_out_value(reg::y(4),reg::out(3));
       MACRO_execute(280,3);  // execute(report_results/3)
-    case 283:  // report1/3
-      MACRO_goal(283,atom(132));
+    case 284:  // report1/3
+      MACRO_goal(284,atom(132));
       MACRO_requires(5);
       MACRO_try_guard_else_suspend;
       MACRO_check_structure(atom(92),reg::in(1));
@@ -2592,27 +2601,27 @@ void module(VM::ptr vm, Program* prog) {
       MACRO_unify_value(reg::in(2));
       MACRO_unify_value(reg::x(4));
       MACRO_proceed;
-    case 284:  // go/2
-      MACRO_goal(284,atom(127));
+    case 285:  // go/2
+      MACRO_goal(285,atom(127));
       MACRO_requires(11);
       MACRO_try_guard_else_suspend;
       MACRO_activate;
       MACRO_par(2,4);
       MACRO_out_value(reg::in(1),reg::out(1));
       MACRO_out_variable(reg::y(3),reg::out(2));
-      MACRO_spawn(308,285,atom(134));  // spawn(gen/2)
-    case 285:  // return_from_spawn(gen/2)
+      MACRO_spawn(309,286,atom(134));  // spawn(gen/2)
+    case 286:  // return_from_spawn(gen/2)
       MACRO_tail(5,6);
       MACRO_out_value(reg::y(3),reg::out(1));
       MACRO_out_nil(reg::out(2));
       MACRO_out_nil(reg::out(3));
       MACRO_out_value(reg::in(2),reg::out(4));
       MACRO_out_nil(reg::out(5));
-      MACRO_execute(286,5);  // execute(queen/5)
-    case 286:  // queen/5
-      MACRO_goal(286,atom(135));
+      MACRO_execute(287,5);  // execute(queen/5)
+    case 287:  // queen/5
+      MACRO_goal(287,atom(135));
       MACRO_requires(17);
-      MACRO_try_guard_else(287);
+      MACRO_try_guard_else(288);
       MACRO_check_nil(reg::in(1));
       MACRO_check_nil(reg::in(2));
       MACRO_activate;
@@ -2620,8 +2629,8 @@ void module(VM::ptr vm, Program* prog) {
       MACRO_unify_value(reg::in(3));
       MACRO_unify_value(reg::in(5));
       MACRO_proceed;
-    case 287:  // queen/5-2
-      MACRO_try_guard_else(288);
+    case 288:  // queen/5-2
+      MACRO_try_guard_else(289);
       MACRO_check_nil(reg::in(1));
       MACRO_check_list(reg::in(2));
       MACRO_read_void;
@@ -2629,7 +2638,7 @@ void module(VM::ptr vm, Program* prog) {
       MACRO_activate;
       MACRO_get_value(reg::in(5),reg::in(4));
       MACRO_proceed;
-    case 288:  // queen/5-3
+    case 289:  // queen/5-3
       MACRO_try_guard_else_suspend;
       MACRO_check_list(reg::in(1));
       MACRO_read_variable(reg::x(7));
@@ -2644,8 +2653,8 @@ void module(VM::ptr vm, Program* prog) {
       MACRO_out_value(reg::in(3),reg::out(6));
       MACRO_out_value(reg::in(4),reg::out(7));
       MACRO_out_variable(reg::y(6),reg::out(8));
-      MACRO_spawn(290,289,atom(136));  // spawn(check/8)
-    case 289:  // return_from_spawn(check/8)
+      MACRO_spawn(291,290,atom(136));  // spawn(check/8)
+    case 290:  // return_from_spawn(check/8)
       MACRO_tail(5,9);
       MACRO_out_value(reg::x(8),reg::out(1));
       MACRO_out_list(reg::out(2));
@@ -2654,19 +2663,19 @@ void module(VM::ptr vm, Program* prog) {
       MACRO_out_value(reg::in(3),reg::out(3));
       MACRO_out_value(reg::y(6),reg::out(4));
       MACRO_out_value(reg::in(5),reg::out(5));
-      MACRO_execute(286,5);  // execute(queen/5)
-    case 290:  // check/8
-      MACRO_goal(290,atom(136));
+      MACRO_execute(287,5);  // execute(queen/5)
+    case 291:  // check/8
+      MACRO_goal(291,atom(136));
       MACRO_requires(22);
-      MACRO_try_guard_else(292);
+      MACRO_try_guard_else(293);
       MACRO_check_nil(reg::in(1));
       MACRO_activate;
       MACRO_par(3,10);
       MACRO_out_value(reg::in(4),reg::out(1));
       MACRO_out_value(reg::in(5),reg::out(2));
       MACRO_out_variable(reg::y(9),reg::out(3));
-      MACRO_spawn(306,291,atom(137));  // spawn(concat/3)
-    case 291:  // return_from_spawn(concat/3)
+      MACRO_spawn(307,292,atom(137));  // spawn(concat/3)
+    case 292:  // return_from_spawn(concat/3)
       MACRO_tail(5,10);
       MACRO_out_value(reg::y(9),reg::out(1));
       MACRO_out_nil(reg::out(2));
@@ -2675,9 +2684,9 @@ void module(VM::ptr vm, Program* prog) {
       MACRO_write_value(reg::in(6));
       MACRO_out_value(reg::in(7),reg::out(4));
       MACRO_out_value(reg::in(8),reg::out(5));
-      MACRO_execute(286,5);  // execute(queen/5)
-    case 292:  // check/8-2
-      MACRO_try_guard_else(298);
+      MACRO_execute(287,5);  // execute(queen/5)
+    case 293:  // check/8-2
+      MACRO_try_guard_else(299);
       MACRO_check_list(reg::in(1));
       MACRO_read_variable(reg::x(11));
       MACRO_read_variable(reg::x(13));
@@ -2685,30 +2694,30 @@ void module(VM::ptr vm, Program* prog) {
       MACRO_out_value(reg::x(11),reg::out(1));
       MACRO_out_value(reg::in(3),reg::out(2));
       MACRO_out_variable(reg::y(10),reg::out(3));
-      MACRO_call(183,293,atom(45));  // call(__add__/3)
-    case 293:  // return_from_call(__add__/3)
+      MACRO_call(183,294,atom(45));  // call(__add__/3)
+    case 294:  // return_from_call(__add__/3)
       MACRO_seq(2,14);
       MACRO_out_value(reg::in(2),reg::out(1));
       MACRO_out_value(reg::y(10),reg::out(2));
-      MACRO_call(171,294,atom(89));  // call((=\=)/2)
-    case 294:  // return_from_call((=\=)/2)
+      MACRO_call(171,295,atom(89));  // call((=\=)/2)
+    case 295:  // return_from_call((=\=)/2)
       MACRO_seq(3,14);
       MACRO_out_value(reg::x(11),reg::out(1));
       MACRO_out_value(reg::in(3),reg::out(2));
       MACRO_out_variable(reg::y(11),reg::out(3));
-      MACRO_call(189,295,atom(97));  // call(__sub__/3)
-    case 295:  // return_from_call(__sub__/3)
+      MACRO_call(189,296,atom(97));  // call(__sub__/3)
+    case 296:  // return_from_call(__sub__/3)
       MACRO_seq(2,14);
       MACRO_out_value(reg::in(2),reg::out(1));
       MACRO_out_value(reg::y(11),reg::out(2));
-      MACRO_call(171,296,atom(89));  // call((=\=)/2)
-    case 296:  // return_from_call((=\=)/2)
+      MACRO_call(171,297,atom(89));  // call((=\=)/2)
+    case 297:  // return_from_call((=\=)/2)
       MACRO_activate;
       MACRO_par(2,14);
       MACRO_out_value(reg::in(3),reg::out(1));
       MACRO_out_variable(reg::y(12),reg::out(2));
-      MACRO_spawn(223,297,atom(43));  // spawn(__inc__/2)
-    case 297:  // return_from_spawn(__inc__/2)
+      MACRO_spawn(223,298,atom(43));  // spawn(__inc__/2)
+    case 298:  // return_from_spawn(__inc__/2)
       MACRO_tail(8,14);
       MACRO_out_value(reg::x(13),reg::out(1));
       MACRO_out_value(reg::in(2),reg::out(2));
@@ -2718,9 +2727,9 @@ void module(VM::ptr vm, Program* prog) {
       MACRO_out_value(reg::in(6),reg::out(6));
       MACRO_out_value(reg::in(7),reg::out(7));
       MACRO_out_value(reg::in(8),reg::out(8));
-      MACRO_execute(290,8);  // execute(check/8)
-    case 298:  // check/8-3
-      MACRO_try_guard_else(302);
+      MACRO_execute(291,8);  // execute(check/8)
+    case 299:  // check/8-3
+      MACRO_try_guard_else(303);
       MACRO_check_list(reg::in(1));
       MACRO_read_variable(reg::x(13));
       MACRO_read_variable(reg::x(14));
@@ -2728,22 +2737,22 @@ void module(VM::ptr vm, Program* prog) {
       MACRO_out_value(reg::x(13),reg::out(1));
       MACRO_out_value(reg::in(3),reg::out(2));
       MACRO_out_variable(reg::y(13),reg::out(3));
-      MACRO_call(183,299,atom(45));  // call(__add__/3)
-    case 299:  // return_from_call(__add__/3)
+      MACRO_call(183,300,atom(45));  // call(__add__/3)
+    case 300:  // return_from_call(__add__/3)
       MACRO_seq(2,15);
       MACRO_out_variable(reg::y(14),reg::out(1));
       MACRO_out_value(reg::in(2),reg::out(2));
-      MACRO_call(175,300,atom(88));  // call((:=)/2)
-    case 300:  // return_from_call((:=)/2)
+      MACRO_call(175,301,atom(88));  // call((:=)/2)
+    case 301:  // return_from_call((:=)/2)
       MACRO_seq(2,15);
       MACRO_out_value(reg::y(14),reg::out(1));
       MACRO_out_value(reg::y(13),reg::out(2));
-      MACRO_call(163,301,atom(82));  // call((==)/2)
-    case 301:  // return_from_call((==)/2)
+      MACRO_call(163,302,atom(82));  // call((==)/2)
+    case 302:  // return_from_call((==)/2)
       MACRO_activate;
       MACRO_get_value(reg::in(8),reg::in(7));
       MACRO_proceed;
-    case 302:  // check/8-4
+    case 303:  // check/8-4
       MACRO_try_guard_else_suspend;
       MACRO_check_list(reg::in(1));
       MACRO_read_variable(reg::x(15));
@@ -2752,30 +2761,30 @@ void module(VM::ptr vm, Program* prog) {
       MACRO_out_value(reg::x(15),reg::out(1));
       MACRO_out_value(reg::in(3),reg::out(2));
       MACRO_out_variable(reg::y(15),reg::out(3));
-      MACRO_call(189,303,atom(97));  // call(__sub__/3)
-    case 303:  // return_from_call(__sub__/3)
+      MACRO_call(189,304,atom(97));  // call(__sub__/3)
+    case 304:  // return_from_call(__sub__/3)
       MACRO_seq(2,17);
       MACRO_out_variable(reg::y(16),reg::out(1));
       MACRO_out_value(reg::in(2),reg::out(2));
-      MACRO_call(175,304,atom(88));  // call((:=)/2)
-    case 304:  // return_from_call((:=)/2)
+      MACRO_call(175,305,atom(88));  // call((:=)/2)
+    case 305:  // return_from_call((:=)/2)
       MACRO_seq(2,17);
       MACRO_out_value(reg::y(16),reg::out(1));
       MACRO_out_value(reg::y(15),reg::out(2));
-      MACRO_call(163,305,atom(82));  // call((==)/2)
-    case 305:  // return_from_call((==)/2)
+      MACRO_call(163,306,atom(82));  // call((==)/2)
+    case 306:  // return_from_call((==)/2)
       MACRO_activate;
       MACRO_get_value(reg::in(8),reg::in(7));
       MACRO_proceed;
-    case 306:  // concat/3
-      MACRO_goal(306,atom(137));
+    case 307:  // concat/3
+      MACRO_goal(307,atom(137));
       MACRO_requires(9);
-      MACRO_try_guard_else(307);
+      MACRO_try_guard_else(308);
       MACRO_check_nil(reg::in(1));
       MACRO_activate;
       MACRO_get_value(reg::in(2),reg::in(3));
       MACRO_proceed;
-    case 307:  // concat/3-2
+    case 308:  // concat/3-2
       MACRO_try_guard_else_suspend;
       MACRO_check_list(reg::in(1));
       MACRO_read_variable(reg::x(5));
@@ -2788,16 +2797,16 @@ void module(VM::ptr vm, Program* prog) {
       MACRO_out_value(reg::x(4),reg::out(1));
       MACRO_out_value(reg::in(2),reg::out(2));
       MACRO_out_value(reg::x(5),reg::out(3));
-      MACRO_execute(306,3);  // execute(concat/3)
-    case 308:  // gen/2
-      MACRO_goal(308,atom(134));
+      MACRO_execute(307,3);  // execute(concat/3)
+    case 309:  // gen/2
+      MACRO_goal(309,atom(134));
       MACRO_requires(7);
-      MACRO_try_guard_else(311);
+      MACRO_try_guard_else(312);
       MACRO_seq(2,4);
       MACRO_out_value(reg::in(1),reg::out(1));
       MACRO_out_constant(tagvalue<TAG_INT>(0),reg::out(2));
-      MACRO_call(166,309,atom(85));  // call((>)/2)
-    case 309:  // return_from_call((>)/2)
+      MACRO_call(166,310,atom(85));  // call((>)/2)
+    case 310:  // return_from_call((>)/2)
       MACRO_activate;
       MACRO_get_list(reg::in(2));
       MACRO_unify_value(reg::in(1));
@@ -2805,24 +2814,24 @@ void module(VM::ptr vm, Program* prog) {
       MACRO_par(2,5);
       MACRO_out_value(reg::in(1),reg::out(1));
       MACRO_out_variable(reg::y(3),reg::out(2));
-      MACRO_spawn(227,310,atom(108));  // spawn(__dec__/2)
-    case 310:  // return_from_spawn(__dec__/2)
+      MACRO_spawn(227,311,atom(108));  // spawn(__dec__/2)
+    case 311:  // return_from_spawn(__dec__/2)
       MACRO_tail(2,5);
       MACRO_out_value(reg::y(3),reg::out(1));
       MACRO_out_value(reg::x(4),reg::out(2));
-      MACRO_execute(308,2);  // execute(gen/2)
-    case 311:  // gen/2-2
+      MACRO_execute(309,2);  // execute(gen/2)
+    case 312:  // gen/2-2
       MACRO_try_guard_else_suspend;
       MACRO_seq(2,5);
       MACRO_out_variable(reg::y(4),reg::out(1));
       MACRO_out_value(reg::in(1),reg::out(2));
-      MACRO_call(175,312,atom(88));  // call((:=)/2)
-    case 312:  // return_from_call((:=)/2)
+      MACRO_call(175,313,atom(88));  // call((:=)/2)
+    case 313:  // return_from_call((:=)/2)
       MACRO_seq(2,5);
       MACRO_out_value(reg::y(4),reg::out(1));
       MACRO_out_constant(tagvalue<TAG_INT>(0),reg::out(2));
-      MACRO_call(163,313,atom(82));  // call((==)/2)
-    case 313:  // return_from_call((==)/2)
+      MACRO_call(163,314,atom(82));  // call((==)/2)
+    case 314:  // return_from_call((==)/2)
       MACRO_activate;
       MACRO_get_nil(reg::in(2));
       MACRO_proceed;
@@ -3067,12 +3076,12 @@ void setup(Program* prog) {
   prog->add_entry_point(atom(126), 273);  // main / 1
   prog->add_entry_point(atom(130), 279);  // report_results / 2
   prog->add_entry_point(atom(131), 280);  // report_results / 3
-  prog->add_entry_point(atom(132), 283);  // report1 / 3
-  prog->add_entry_point(atom(127), 284);  // go / 2
-  prog->add_entry_point(atom(135), 286);  // queen / 5
-  prog->add_entry_point(atom(136), 290);  // check / 8
-  prog->add_entry_point(atom(137), 306);  // concat / 3
-  prog->add_entry_point(atom(134), 308);  // gen / 2
+  prog->add_entry_point(atom(132), 284);  // report1 / 3
+  prog->add_entry_point(atom(127), 285);  // go / 2
+  prog->add_entry_point(atom(135), 287);  // queen / 5
+  prog->add_entry_point(atom(136), 291);  // check / 8
+  prog->add_entry_point(atom(137), 307);  // concat / 3
+  prog->add_entry_point(atom(134), 309);  // gen / 2
 }
 int
 main(int argc, char* argv[]) {

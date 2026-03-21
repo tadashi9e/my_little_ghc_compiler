@@ -14,13 +14,15 @@ main([Prog|_]) :-
 
 report_results(Os-Os2, X) :-
     report_results(Os-Os2, X, 1).
+report_results(Os-Os2, [], _) :-
+    Os = Os2.
 report_results(Os-Os2, [X|Xs], N) :-
     report1(Os-Os1, X, N),
     N1 := N + 1,
     report_results(Os1-Os2, Xs, N1).
 report1(Os-Os2, X, N) :- Os = [write(N), write(':'), writeln(X) |Os2].
 
-go(N, X) :-  
+go(N, X) :-
     gen(N, L),
     queen(L, [], [], X, []).
 
@@ -32,7 +34,7 @@ queen([P|U], C,     L, I0, I2) :-
 check([], T, _D,  U, C, B, I, O) :-
     concat(U, C, N),
     queen(N, [], [T|B], I, O).
-check([P|R], T, D, U,C, B, I, O):- 
+check([P|R], T, D, U,C, B, I, O):-
     T =\= P+D,
     T =\= P-D |
     D1 := D+1,
