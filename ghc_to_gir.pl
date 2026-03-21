@@ -81,18 +81,9 @@ report_singletons(Term, Vars, Singletons,
                   [Singleton = _ | RestSingletons]) :-
     atom_chars(Singleton, SCs),
     ( SCs = ['_'|_] -> true
-    ; format('warning: Singleton ~w in ', [Singleton]),
-      report_term(Term, Vars, Singletons) ),
+    ; term_string(Term, Str, [variable_names(Vars)]),
+      format('warning: Singleton ~w in ~s.~n', [Singleton, Str]) ),
     report_singletons(Term, Vars, Singletons, RestSingletons).
-report_term(Term, Vars, Singletons) :-
-    ( unify_var_vals(Vars),
-      unify_var_vals(Singletons),
-      format('~w~n', [Term]),
-      fail  % rollback unify_var_vals
-    ; !, true ).
-unify_var_vals([]) :- !.
-unify_var_vals([V=V|Vs]) :-
-    unify_var_vals(Vs).
 
 %% ghc_compile(+Source, +WamFile, ?Ctx)
 % GHC ソースコード Source を WAM 風中間コードにコンパイルして

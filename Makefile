@@ -15,6 +15,8 @@ TARGETS=sample/hello sample/test sample/tarai sample/tarai_reordered \
 
 .PHONY: all clean check-tools
 
+all:: check-tools $(TARGETS)
+
 check-tools::
 	@command -v swipl >/dev/null 2>&1 || { \
 		echo "error: swipl not found. Please install SWI-Prolog."; \
@@ -24,8 +26,6 @@ check-tools::
 		echo "error: $(CXX) not found. Please install a C++ compiler."; \
 		exit 127; \
 	}
-
-all:: check-tools $(TARGETS)
 
 clean::
 	rm -f $(TARGETS)
