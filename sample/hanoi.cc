@@ -132,11 +132,11 @@ Q atom(129);  //  <N> / 0
 Q atom(130);  // report_results / 3
 Q atom(131);  // report1 / 3
 Q atom(132);  // : / 0
-Q atom(133);  // go / 2
+Q atom(133);  // hanoi / 2
 Q atom(134);  // left / 0
 Q atom(135);  // center / 0
 Q atom(136);  // right / 0
-Q atom(137);  // move / 6
+Q atom(137);  // hanoi / 6
 Q atom(138);  // m / 2
 void module(VM::ptr vm, Program* prog) {
   for (;;) {
@@ -2509,7 +2509,7 @@ void module(VM::ptr vm, Program* prog) {
       MACRO_tail(2,5);
       MACRO_out_value(reg::y(2),reg::out(1));
       MACRO_out_value(reg::y(4),reg::out(2));
-      MACRO_execute(284,2);  // execute(go/2)
+      MACRO_execute(284,2);  // execute(hanoi/2)
     case 278:  // main/1-2
       MACRO_otherwise;
       MACRO_check_list(reg::in(1));
@@ -2593,7 +2593,7 @@ void module(VM::ptr vm, Program* prog) {
       MACRO_unify_value(reg::in(2));
       MACRO_unify_value(reg::x(4));
       MACRO_proceed;
-    case 284:  // go/2
+    case 284:  // hanoi/2
       MACRO_goal(284,atom(133));
       MACRO_requires(13);
       MACRO_try_guard_else_suspend;
@@ -2605,8 +2605,8 @@ void module(VM::ptr vm, Program* prog) {
       MACRO_out_constant(atom(136),reg::out(4));
       MACRO_out_value(reg::in(2),reg::out(5));
       MACRO_out_nil(reg::out(6));
-      MACRO_execute(285,6);  // execute(move/6)
-    case 285:  // move/6
+      MACRO_execute(285,6);  // execute(hanoi/6)
+    case 285:  // hanoi/6
       MACRO_goal(285,atom(137));
       MACRO_requires(15);
       MACRO_try_guard_else(286);
@@ -2614,7 +2614,7 @@ void module(VM::ptr vm, Program* prog) {
       MACRO_activate;
       MACRO_get_value(reg::in(6),reg::in(5));
       MACRO_proceed;
-    case 286:  // move/6-2
+    case 286:  // hanoi/6-2
       MACRO_try_guard_else_suspend;
       MACRO_seq(2,8);
       MACRO_out_value(reg::in(1),reg::out(1));
@@ -2638,8 +2638,8 @@ void module(VM::ptr vm, Program* prog) {
       MACRO_write_value(reg::in(2));
       MACRO_write_value(reg::in(3));
       MACRO_write_variable(reg::x(8));
-      MACRO_spawn(285,289,atom(137));  // spawn(move/6)
-    case 289:  // return_from_spawn(move/6)
+      MACRO_spawn(285,289,atom(137));  // spawn(hanoi/6)
+    case 289:  // return_from_spawn(hanoi/6)
       MACRO_tail(6,9);
       MACRO_out_value(reg::y(7),reg::out(1));
       MACRO_out_value(reg::in(4),reg::out(2));
@@ -2647,7 +2647,7 @@ void module(VM::ptr vm, Program* prog) {
       MACRO_out_value(reg::in(2),reg::out(4));
       MACRO_out_value(reg::x(8),reg::out(5));
       MACRO_out_value(reg::in(6),reg::out(6));
-      MACRO_execute(285,6);  // execute(move/6)
+      MACRO_execute(285,6);  // execute(hanoi/6)
     default:
       throw RuntimeError();
     }
@@ -2787,11 +2787,11 @@ void setup(Program* prog) {
   atom(130) = to_atom("report_results", 3);
   atom(131) = to_atom("report1", 3);
   atom(132) = to_atom(":", 0);
-  atom(133) = to_atom("go", 2);
+  atom(133) = to_atom("hanoi", 2);
   atom(134) = to_atom("left", 0);
   atom(135) = to_atom("center", 0);
   atom(136) = to_atom("right", 0);
-  atom(137) = to_atom("move", 6);
+  atom(137) = to_atom("hanoi", 6);
   atom(138) = to_atom("m", 2);
   // setup entry points
   prog->add_entry_point(atom(1), 1);  // fail / 0
@@ -2891,8 +2891,8 @@ void setup(Program* prog) {
   prog->add_entry_point(atom(127), 279);  // report_results / 2
   prog->add_entry_point(atom(130), 280);  // report_results / 3
   prog->add_entry_point(atom(131), 283);  // report1 / 3
-  prog->add_entry_point(atom(133), 284);  // go / 2
-  prog->add_entry_point(atom(137), 285);  // move / 6
+  prog->add_entry_point(atom(133), 284);  // hanoi / 2
+  prog->add_entry_point(atom(137), 285);  // hanoi / 6
 }
 int
 main(int argc, char* argv[]) {

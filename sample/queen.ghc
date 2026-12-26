@@ -6,7 +6,7 @@
 main([_,Arg]) :-
     atom_number(Arg, N),
     wait_time(X),
-    go(N, X),
+    queen(N, X),
     outstream(Os), report_results(Os-[], X).
 otherwise.
 main([Prog|_]) :-
@@ -22,7 +22,7 @@ report_results(Os-Os2, [X|Xs], N) :-
     report_results(Os1-Os2, Xs, N1).
 report1(Os-Os2, X, N) :- Os = [write(N), write(':'), writeln(X) |Os2].
 
-go(N, X) :-
+queen(N, X) :-
     gen(N, L),
     queen(L, [], [], X, []).
 

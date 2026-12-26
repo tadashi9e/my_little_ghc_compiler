@@ -126,7 +126,7 @@ Q atom(123);  // __dump_to_dot__ / 1
 Q atom(124);  // dump_to_dot / 2
 Q atom(125);  // __dump_to_dot__ / 2
 Q atom(126);  // main / 1
-Q atom(127);  // go / 2
+Q atom(127);  // queen / 2
 Q atom(128);  // usage:  / 0
 Q atom(129);  //  <N> / 0
 Q atom(130);  // report_results / 2
@@ -2497,8 +2497,8 @@ void module(VM::ptr vm, Program* prog) {
       MACRO_par(2,4);
       MACRO_out_value(reg::y(2),reg::out(1));
       MACRO_out_value(reg::y(3),reg::out(2));
-      MACRO_spawn(285,276,atom(127));  // spawn(go/2)
-    case 276:  // return_from_spawn(go/2)
+      MACRO_spawn(285,276,atom(127));  // spawn(queen/2)
+    case 276:  // return_from_spawn(queen/2)
       MACRO_par(1,5);
       MACRO_out_variable(reg::y(4),reg::out(1));
       MACRO_spawn(54,277,atom(29));  // spawn(outstream/1)
@@ -2601,7 +2601,7 @@ void module(VM::ptr vm, Program* prog) {
       MACRO_unify_value(reg::in(2));
       MACRO_unify_value(reg::x(4));
       MACRO_proceed;
-    case 285:  // go/2
+    case 285:  // queen/2
       MACRO_goal(285,atom(127));
       MACRO_requires(11);
       MACRO_try_guard_else_suspend;
@@ -2968,7 +2968,7 @@ void setup(Program* prog) {
   atom(124) = to_atom("dump_to_dot", 2);
   atom(125) = to_atom("__dump_to_dot__", 2);
   atom(126) = to_atom("main", 1);
-  atom(127) = to_atom("go", 2);
+  atom(127) = to_atom("queen", 2);
   atom(128) = to_atom("usage: ", 0);
   atom(129) = to_atom(" <N>", 0);
   atom(130) = to_atom("report_results", 2);
@@ -3077,7 +3077,7 @@ void setup(Program* prog) {
   prog->add_entry_point(atom(130), 279);  // report_results / 2
   prog->add_entry_point(atom(131), 280);  // report_results / 3
   prog->add_entry_point(atom(132), 284);  // report1 / 3
-  prog->add_entry_point(atom(127), 285);  // go / 2
+  prog->add_entry_point(atom(127), 285);  // queen / 2
   prog->add_entry_point(atom(135), 287);  // queen / 5
   prog->add_entry_point(atom(136), 291);  // check / 8
   prog->add_entry_point(atom(137), 307);  // concat / 3
