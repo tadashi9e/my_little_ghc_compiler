@@ -1,0 +1,377 @@
+label(ca_rule110/2).
+  goal(ca_rule110/2).
+  requires(10).
+  try_guard_else_suspend.
+  % head(ca_rule110(Gens,History)).
+  % guard(true).
+  activate.
+  % body(Init=[dead,dead,dead,dead,dead,dead,dead,dead,dead,dead,alive]).
+    set_variable(reg(x,4)).
+    get_list(reg(x,4)).
+      unify_constant(dead).
+      unify_list.
+      unify_constant(dead).
+      unify_list.
+      unify_constant(dead).
+      unify_list.
+      unify_constant(dead).
+      unify_list.
+      unify_constant(dead).
+      unify_list.
+      unify_constant(dead).
+      unify_list.
+      unify_constant(dead).
+      unify_list.
+      unify_constant(dead).
+      unify_list.
+      unify_constant(dead).
+      unify_list.
+      unify_constant(dead).
+      unify_list.
+      unify_constant(alive).
+      unify_nil.
+  % body(const_stream(Gens,dead,LeftDummy)).
+  par(3,5).
+    out_value(reg(in,1),reg(out,1)).
+    out_constant(dead,reg(out,2)).
+    out_variable(reg(y,3),reg(out,3)).
+    spawn(const_stream/3).
+  % body(spawn_cells(Init,Gens,LeftDummy,_,History)).
+  tail(5,5).
+    out_value(reg(x,4),reg(out,1)).
+    out_value(reg(in,1),reg(out,2)).
+    out_value(reg(y,3),reg(out,3)).
+    out_variable(reg(y,4),reg(out,4)).
+    out_value(reg(in,2),reg(out,5)).
+    execute(spawn_cells/5).
+label(spawn_cells/5).
+  goal(spawn_cells/5).
+  requires(14).
+  try_guard_else(label(spawn_cells/5-2)).
+  % head(spawn_cells([],Gens,_,RightBoundary,Streams)).
+    check_nil(reg(in,1)).
+  % guard(true).
+  activate.
+  % body(const_stream(Gens,dead,RightBoundary)).
+  par(3,7).
+    out_value(reg(in,2),reg(out,1)).
+    out_constant(dead,reg(out,2)).
+    out_value(reg(in,4),reg(out,3)).
+    spawn(const_stream/3).
+  % body(Streams=[]).
+    get_nil(reg(in,5)).
+  proceed.
+label(spawn_cells/5-2).
+  try_guard_else_suspend.
+  % head(spawn_cells([InitState|Rest],Gens,LeftIn,MyStream,CellStreams)).
+    check_list(reg(in,1)).
+      read_variable(reg(x,6)).
+      read_variable(reg(x,7)).
+  % guard(true).
+  activate.
+  % body(CellStreams=[MyStream|RestStreams]).
+    get_list(reg(in,5)).
+      unify_value(reg(in,4)).
+      unify_variable(reg(x,8)).
+  % body(cell(Gens,InitState,LeftIn,RightIn,MyStream)).
+  par(5,9).
+    out_value(reg(in,2),reg(out,1)).
+    out_value(reg(x,6),reg(out,2)).
+    out_value(reg(in,3),reg(out,3)).
+    out_variable(reg(y,6),reg(out,4)).
+    out_value(reg(in,4),reg(out,5)).
+    spawn(cell/5).
+  % body(spawn_cells(Rest,Gens,MyStream,RightIn,RestStreams)).
+  tail(5,9).
+    out_value(reg(x,7),reg(out,1)).
+    out_value(reg(in,2),reg(out,2)).
+    out_value(reg(in,4),reg(out,3)).
+    out_value(reg(y,6),reg(out,4)).
+    out_value(reg(x,8),reg(out,5)).
+    execute(spawn_cells/5).
+label(cell/5).
+  goal(cell/5).
+  requires(16).
+  try_guard_else(label(cell/5-2)).
+  % head(cell(0,State,_,_,Out)).
+    check_constant(0,reg(in,1)).
+  % guard(true).
+  activate.
+  % body(Out=[State]).
+    get_list(reg(in,5)).
+      unify_value(reg(in,2)).
+      unify_nil.
+  proceed.
+label(cell/5-2).
+  try_guard_else_suspend.
+  % head(cell(G,State,Ls,Rs,Out)).
+  % guard(G>0).
+  seq(2,7).
+    out_value(reg(in,1),reg(out,1)).
+    out_constant(0,reg(out,2)).
+    call((>)/2).
+  activate.
+  % body(Ls=[L|Ls2]).
+    get_list(reg(in,3)).
+      unify_variable(reg(x,6)).
+      unify_variable(reg(x,8)).
+  % body(Rs=[R|Rs2]).
+    get_list(reg(in,4)).
+      unify_variable(reg(x,7)).
+      unify_variable(reg(x,9)).
+  % body(Out=[State|NextOut]).
+    get_list(reg(in,5)).
+      unify_value(reg(in,2)).
+      unify_variable(reg(x,10)).
+  % body(rule110(L,State,R,NextState)).
+  par(4,11).
+    out_value(reg(x,6),reg(out,1)).
+    out_value(reg(in,2),reg(out,2)).
+    out_value(reg(x,7),reg(out,3)).
+    out_variable(reg(y,6),reg(out,4)).
+    spawn(rule110/4).
+  % body(__dec__(G,G1)).
+  par(2,11).
+    out_value(reg(in,1),reg(out,1)).
+    out_variable(reg(y,7),reg(out,2)).
+    spawn('__dec__'/2).
+  % body(cell(G1,NextState,Ls2,Rs2,NextOut)).
+  tail(5,11).
+    out_value(reg(y,7),reg(out,1)).
+    out_value(reg(y,6),reg(out,2)).
+    out_value(reg(x,8),reg(out,3)).
+    out_value(reg(x,9),reg(out,4)).
+    out_value(reg(x,10),reg(out,5)).
+    execute(cell/5).
+label(rule110/4).
+  goal(rule110/4).
+  requires(5).
+  try_guard_else(label(rule110/4-2)).
+  % head(rule110(alive,alive,alive,Next)).
+    check_constant(alive,reg(in,1)).
+    check_constant(alive,reg(in,2)).
+    check_constant(alive,reg(in,3)).
+  % guard(true).
+  activate.
+  % body(Next=dead).
+    get_constant(dead,reg(in,4)).
+  proceed.
+label(rule110/4-2).
+  try_guard_else(label(rule110/4-3)).
+  % head(rule110(alive,alive,dead,Next)).
+    check_constant(alive,reg(in,1)).
+    check_constant(alive,reg(in,2)).
+    check_constant(dead,reg(in,3)).
+  % guard(true).
+  activate.
+  % body(Next=alive).
+    get_constant(alive,reg(in,4)).
+  proceed.
+label(rule110/4-3).
+  try_guard_else(label(rule110/4-4)).
+  % head(rule110(alive,dead,alive,Next)).
+    check_constant(alive,reg(in,1)).
+    check_constant(dead,reg(in,2)).
+    check_constant(alive,reg(in,3)).
+  % guard(true).
+  activate.
+  % body(Next=alive).
+    get_constant(alive,reg(in,4)).
+  proceed.
+label(rule110/4-4).
+  try_guard_else(label(rule110/4-5)).
+  % head(rule110(alive,dead,dead,Next)).
+    check_constant(alive,reg(in,1)).
+    check_constant(dead,reg(in,2)).
+    check_constant(dead,reg(in,3)).
+  % guard(true).
+  activate.
+  % body(Next=dead).
+    get_constant(dead,reg(in,4)).
+  proceed.
+label(rule110/4-5).
+  try_guard_else(label(rule110/4-6)).
+  % head(rule110(dead,alive,alive,Next)).
+    check_constant(dead,reg(in,1)).
+    check_constant(alive,reg(in,2)).
+    check_constant(alive,reg(in,3)).
+  % guard(true).
+  activate.
+  % body(Next=alive).
+    get_constant(alive,reg(in,4)).
+  proceed.
+label(rule110/4-6).
+  try_guard_else(label(rule110/4-7)).
+  % head(rule110(dead,alive,dead,Next)).
+    check_constant(dead,reg(in,1)).
+    check_constant(alive,reg(in,2)).
+    check_constant(dead,reg(in,3)).
+  % guard(true).
+  activate.
+  % body(Next=alive).
+    get_constant(alive,reg(in,4)).
+  proceed.
+label(rule110/4-7).
+  try_guard_else(label(rule110/4-8)).
+  % head(rule110(dead,dead,alive,Next)).
+    check_constant(dead,reg(in,1)).
+    check_constant(dead,reg(in,2)).
+    check_constant(alive,reg(in,3)).
+  % guard(true).
+  activate.
+  % body(Next=alive).
+    get_constant(alive,reg(in,4)).
+  proceed.
+label(rule110/4-8).
+  try_guard_else_suspend.
+  % head(rule110(dead,dead,dead,Next)).
+    check_constant(dead,reg(in,1)).
+    check_constant(dead,reg(in,2)).
+    check_constant(dead,reg(in,3)).
+  % guard(true).
+  activate.
+  % body(Next=dead).
+    get_constant(dead,reg(in,4)).
+  proceed.
+label(const_stream/3).
+  goal(const_stream/3).
+  requires(9).
+  try_guard_else(label(const_stream/3-2)).
+  % head(const_stream(0,Val,Out)).
+    check_constant(0,reg(in,1)).
+  % guard(true).
+  activate.
+  % body(Out=[Val]).
+    get_list(reg(in,3)).
+      unify_value(reg(in,2)).
+      unify_nil.
+  proceed.
+label(const_stream/3-2).
+  try_guard_else_suspend.
+  % head(const_stream(G,Val,Out)).
+  % guard(G>0).
+  seq(2,5).
+    out_value(reg(in,1),reg(out,1)).
+    out_constant(0,reg(out,2)).
+    call((>)/2).
+  activate.
+  % body(Out=[Val|Rest]).
+    get_list(reg(in,3)).
+      unify_value(reg(in,2)).
+      unify_variable(reg(x,5)).
+  % body(__dec__(G,G1)).
+  par(2,6).
+    out_value(reg(in,1),reg(out,1)).
+    out_variable(reg(y,4),reg(out,2)).
+    spawn('__dec__'/2).
+  % body(const_stream(G1,Val,Rest)).
+  tail(3,6).
+    out_value(reg(y,4),reg(out,1)).
+    out_value(reg(in,2),reg(out,2)).
+    out_value(reg(x,5),reg(out,3)).
+    execute(const_stream/3).
+label(print_list/2).
+  goal(print_list/2).
+  requires(9).
+  try_guard_else(label(print_list/2-2)).
+  % head(print_list([],Stream-Stream2)).
+    check_nil(reg(in,1)).
+    check_structure((-)/2,reg(in,2)).
+      read_variable(reg(x,3)).
+      read_variable(reg(x,4)).
+  % guard(true).
+  activate.
+  % body(Stream=Stream2).
+    get_value(reg(x,4),reg(x,3)).
+  proceed.
+label(print_list/2-2).
+  try_guard_else_suspend.
+  % head(print_list([X|Xs],Stream-Stream2)).
+    check_list(reg(in,1)).
+      read_variable(reg(x,5)).
+      read_variable(reg(x,3)).
+    check_structure((-)/2,reg(in,2)).
+      read_variable(reg(x,6)).
+      read_variable(reg(x,4)).
+  % guard(wait(X)).
+  wait(reg(x,5)).
+  activate.
+  % body(Stream=[write(X),write( )|Stream1]).
+    get_list(reg(x,6)).
+      unify_structure(write/1).
+      unify_value(reg(x,5)).
+      unify_list.
+      unify_structure(write/1).
+      unify_constant(' ').
+      unify_variable(reg(x,5)).
+  % body(print_list(Xs,Stream1-Stream2)).
+  tail(2,7).
+    out_value(reg(x,3),reg(out,1)).
+    out_structure((-)/2,reg(out,2)).
+      write_value(reg(x,5)).
+      write_value(reg(x,4)).
+    execute(print_list/2).
+label(printstream/2).
+  goal(printstream/2).
+  requires(9).
+  try_guard_else(label(printstream/2-2)).
+  % head(printstream([],Stream-Stream2)).
+    check_nil(reg(in,1)).
+    check_structure((-)/2,reg(in,2)).
+      read_variable(reg(x,3)).
+      read_variable(reg(x,4)).
+  % guard(true).
+  activate.
+  % body(Stream=Stream2).
+    get_value(reg(x,4),reg(x,3)).
+  proceed.
+label(printstream/2-2).
+  try_guard_else_suspend.
+  % head(printstream([Sol|Sols],Stream-Stream2)).
+    check_list(reg(in,1)).
+      read_variable(reg(x,5)).
+      read_variable(reg(x,3)).
+    check_structure((-)/2,reg(in,2)).
+      read_variable(reg(x,6)).
+      read_variable(reg(x,4)).
+  % guard(true).
+  activate.
+  % body(print_list(Sol,Stream-[nl|Stream1])).
+  par(2,7).
+    out_value(reg(x,5),reg(out,1)).
+    out_structure((-)/2,reg(out,2)).
+      write_value(reg(x,6)).
+      write_list.
+      write_constant(nl).
+      write_variable(reg(x,5)).
+    spawn(print_list/2).
+  % body(printstream(Sols,Stream1-Stream2)).
+  tail(2,7).
+    out_value(reg(x,3),reg(out,1)).
+    out_structure((-)/2,reg(out,2)).
+      write_value(reg(x,5)).
+      write_value(reg(x,4)).
+    execute(printstream/2).
+label(main/1).
+  goal(main/1).
+  requires(6).
+  try_guard_else_suspend.
+  % head(main(_)).
+  % guard(true).
+  activate.
+  % body(ca_rule110(10,History)).
+  par(2,3).
+    out_constant(10,reg(out,1)).
+    out_variable(reg(y,2),reg(out,2)).
+    spawn(ca_rule110/2).
+  % body(outstream(Stream)).
+  par(1,4).
+    out_variable(reg(y,3),reg(out,1)).
+    spawn(outstream/1).
+  % body(printstream(History,Stream-[])).
+  tail(2,4).
+    out_value(reg(y,2),reg(out,1)).
+    out_structure((-)/2,reg(out,2)).
+      write_value(reg(y,3)).
+      write_nil.
+    execute(printstream/2).

@@ -11,7 +11,7 @@ GHC_HEADERS=include/ghc_dumpdot.h include/ghc.h include/ghc_symbols.h include/gh
 
 TARGETS=sample/hello sample/test sample/tarai sample/tarai_reordered \
 	sample/primes sample/hanoi sample/queen sample/qsort sample/fibonacci \
-	sample/microkanren sample/collatz
+	sample/microkanren sample/collatz sample/coloring sample/rule110
 
 .PHONY: all clean check-tools
 
@@ -109,3 +109,17 @@ sample/collatz.cc: $(GIR_TO_CC) $(BUILTIN_GIR) sample/collatz.gir
 	$(GIR_TO_CC) $(BUILTIN_GIR) sample/collatz.gir -o sample/collatz.cc
 sample/collatz.gir: $(GHC_TO_GIR) sample/collatz.ghc
 	$(GHC_TO_GIR) sample/collatz.ghc -o sample/collatz.gir
+
+sample/coloring: sample/coloring.cc ${GHC_HEADERS}
+	$(CXX) $(CXXFLAGS) sample/coloring.cc -o sample/coloring
+sample/coloring.cc: $(GIR_TO_CC) $(BUILTIN_GIR) sample/coloring.gir
+	$(GIR_TO_CC) $(BUILTIN_GIR) sample/coloring.gir -o sample/coloring.cc
+sample/coloring.gir: $(GHC_TO_GIR) sample/coloring.ghc
+	$(GHC_TO_GIR) sample/coloring.ghc -o sample/coloring.gir
+
+sample/rule110: sample/rule110.cc ${GHC_HEADERS}
+	$(CXX) $(CXXFLAGS) sample/rule110.cc -o sample/rule110
+sample/rule110.cc: $(GIR_TO_CC) $(BUILTIN_GIR) sample/rule110.gir
+	$(GIR_TO_CC) $(BUILTIN_GIR) sample/rule110.gir -o sample/rule110.cc
+sample/rule110.gir: $(GHC_TO_GIR) sample/rule110.ghc
+	$(GHC_TO_GIR) sample/rule110.ghc -o sample/rule110.gir

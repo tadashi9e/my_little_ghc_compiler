@@ -1,13 +1,18 @@
 #!/usr/bin/env swipl
 % -*- mode: prolog; coding:utf-8 -*-
 :- initialization(main, main).
-:- initialization(consult('kvs.pl')).
+%:- initialization(consult('kvs.pl')).
+:- prolog_load_context(directory, Dir),
+   directory_file_path(Dir, 'kvs.pl', Path),
+   initialization(consult(Path)).
 
 %% main(+Argv)
 % メイン述語。ghc_to_wam/2 を起動する。
 main(Argv) :-
     ( ghc_opt_parse(Argv, SourceFiles, WamFile)
-    ; format('invalid arguments: ~w~n', [Argv]), fail),
+    ; format('invalid arguments: ~w~n', [Argv]),
+      writeln('usage: ghc_to_dir.pl -o output.gir source.gir...'),
+      fail),
     ghc_to_wam(SourceFiles, WamFile).
 
 %% ghc_opt_parse(+Argv, -SourceFiles, -WamFile)

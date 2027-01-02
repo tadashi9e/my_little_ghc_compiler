@@ -1,0 +1,63 @@
+% =====================================================================
+% 1D Cellular Automaton (Rule 110) - Fixed Stream Wiring
+% =====================================================================
+
+ca_rule110(Gens, History) :-
+    Init = [dead, dead, dead, dead, dead, dead, dead, dead, dead, dead, alive],
+    const_stream(Gens, dead, LeftDummy),
+    spawn_cells(Init, Gens, LeftDummy, _, History).
+
+% spawn_cells(InitList, Gens, LeftIn, FirstMyStream, AllStreams)
+spawn_cells([], Gens, _, RightBoundary, Streams) :-
+    const_stream(Gens, dead, RightBoundary),
+    Streams = [].
+
+spawn_cells([InitState | Rest], Gens, LeftIn, MyStream, CellStreams) :-
+    CellStreams = [MyStream | RestStreams],
+    cell(Gens, InitState, LeftIn, RightIn, MyStream),
+    spawn_cells(Rest, Gens, MyStream, RightIn, RestStreams).
+
+cell(0, State, _, _, Out) :-
+    Out = [State].
+cell(G, State, Ls, Rs, Out) :-
+    G > 0 |
+    Ls = [L | Ls2],
+    Rs = [R | Rs2],
+    Out = [State | NextOut],
+    rule110(L, State, R, NextState),
+    G1 := G - 1,
+    cell(G1, NextState, Ls2, Rs2, NextOut).
+
+rule110(alive, alive, alive, Next) :- Next = dead.
+rule110(alive, alive, dead,  Next) :- Next = alive.
+rule110(alive, dead,  alive, Next) :- Next = alive.
+rule110(alive, dead,  dead,  Next) :- Next = dead.
+rule110(dead,  alive, alive, Next) :- Next = alive.
+rule110(dead,  alive, dead,  Next) :- Next = alive.
+rule110(dead,  dead,  alive, Next) :- Next = alive.
+rule110(dead,  dead,  dead,  Next) :- Next = dead.
+
+const_stream(0, Val, Out) :- Out = [Val].
+const_stream(G, Val, Out) :- G > 0 |
+    Out = [Val | Rest],
+    G1 := G - 1,
+    const_stream(G1, Val, Rest).
+
+% ----------------------------------------
+print_list([], Stream - Stream2) :-
+    Stream = Stream2.
+print_list([X | Xs], Stream - Stream2) :-
+    wait(X) |
+    Stream = [write(X), write(' ') | Stream1],
+    print_list(Xs, Stream1 - Stream2).
+
+printstream([], Stream - Stream2) :-
+    true | Stream = Stream2.
+printstream([Sol | Sols], Stream - Stream2) :-
+    print_list(Sol, Stream - [nl | Stream1]),
+    printstream(Sols, Stream1 - Stream2).
+
+main(_) :-
+    ca_rule110(10, History),
+    outstream(Stream),
+    printstream(History, Stream - []).

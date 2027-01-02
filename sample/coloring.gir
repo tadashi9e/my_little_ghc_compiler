@@ -1,0 +1,370 @@
+label(coloring/1).
+  goal(coloring/1).
+  requires(9).
+  try_guard_else_suspend.
+  % head(coloring(Sols)).
+  % guard(true).
+  activate.
+  % body(Graph=[node(a,[b,c,d]),node(b,[a,c,e]),node(c,[a,b,d,e,f]),node(d,[a,c,f,g]),node(e,[b,c,f]),node(f,[c,d,e,g]),node(g,[d,f])]).
+    set_variable(reg(x,2)).
+    get_list(reg(x,2)).
+      unify_structure(node/2).
+      unify_constant(a).
+      unify_list.
+      unify_constant(b).
+      unify_list.
+      unify_constant(c).
+      unify_list.
+      unify_constant(d).
+      unify_nil.
+      unify_list.
+      unify_structure(node/2).
+      unify_constant(b).
+      unify_list.
+      unify_constant(a).
+      unify_list.
+      unify_constant(c).
+      unify_list.
+      unify_constant(e).
+      unify_nil.
+      unify_list.
+      unify_structure(node/2).
+      unify_constant(c).
+      unify_list.
+      unify_constant(a).
+      unify_list.
+      unify_constant(b).
+      unify_list.
+      unify_constant(d).
+      unify_list.
+      unify_constant(e).
+      unify_list.
+      unify_constant(f).
+      unify_nil.
+      unify_list.
+      unify_structure(node/2).
+      unify_constant(d).
+      unify_list.
+      unify_constant(a).
+      unify_list.
+      unify_constant(c).
+      unify_list.
+      unify_constant(f).
+      unify_list.
+      unify_constant(g).
+      unify_nil.
+      unify_list.
+      unify_structure(node/2).
+      unify_constant(e).
+      unify_list.
+      unify_constant(b).
+      unify_list.
+      unify_constant(c).
+      unify_list.
+      unify_constant(f).
+      unify_nil.
+      unify_list.
+      unify_structure(node/2).
+      unify_constant(f).
+      unify_list.
+      unify_constant(c).
+      unify_list.
+      unify_constant(d).
+      unify_list.
+      unify_constant(e).
+      unify_list.
+      unify_constant(g).
+      unify_nil.
+      unify_list.
+      unify_structure(node/2).
+      unify_constant(g).
+      unify_list.
+      unify_constant(d).
+      unify_list.
+      unify_constant(f).
+      unify_nil.
+      unify_nil.
+  % body(search(Graph,[],Sols,[])).
+  tail(4,5).
+    out_value(reg(x,2),reg(out,1)).
+    out_nil(reg(out,2)).
+    out_value(reg(in,1),reg(out,3)).
+    out_nil(reg(out,4)).
+    execute(search/4).
+label(search/4).
+  goal(search/4).
+  requires(18).
+  try_guard_else(label(search/4-2)).
+  % head(search([],Assigned,S0,S1)).
+    check_nil(reg(in,1)).
+  % guard(true).
+  activate.
+  % body(S0=[Assigned|S1]).
+    get_list(reg(in,3)).
+      unify_value(reg(in,2)).
+      unify_value(reg(in,4)).
+  proceed.
+label(search/4-2).
+  try_guard_else_suspend.
+  % head(search([node(Name,Neighbors)|Rest],Assigned,S0,S4)).
+    check_list(reg(in,1)).
+      read_structure(node/2).
+      read_variable(reg(x,10)).
+      read_variable(reg(x,9)).
+      read_variable(reg(x,8)).
+  % guard(true).
+  activate.
+  % body(try_color(Name,red,Neighbors,Assigned,Rest,S0,S1)).
+  par(7,11).
+    out_value(reg(x,10),reg(out,1)).
+    out_constant(red,reg(out,2)).
+    out_value(reg(x,9),reg(out,3)).
+    out_value(reg(in,2),reg(out,4)).
+    out_value(reg(x,8),reg(out,5)).
+    out_value(reg(in,3),reg(out,6)).
+    out_variable(reg(y,5),reg(out,7)).
+    spawn(try_color/7).
+  % body(try_color(Name,green,Neighbors,Assigned,Rest,S1,S2)).
+  par(7,11).
+    out_value(reg(x,10),reg(out,1)).
+    out_constant(green,reg(out,2)).
+    out_value(reg(x,9),reg(out,3)).
+    out_value(reg(in,2),reg(out,4)).
+    out_value(reg(x,8),reg(out,5)).
+    out_value(reg(y,5),reg(out,6)).
+    out_variable(reg(y,6),reg(out,7)).
+    spawn(try_color/7).
+  % body(try_color(Name,blue,Neighbors,Assigned,Rest,S2,S3)).
+  par(7,11).
+    out_value(reg(x,10),reg(out,1)).
+    out_constant(blue,reg(out,2)).
+    out_value(reg(x,9),reg(out,3)).
+    out_value(reg(in,2),reg(out,4)).
+    out_value(reg(x,8),reg(out,5)).
+    out_value(reg(y,6),reg(out,6)).
+    out_variable(reg(y,7),reg(out,7)).
+    spawn(try_color/7).
+  % body(try_color(Name,yellow,Neighbors,Assigned,Rest,S3,S4)).
+  tail(7,11).
+    out_value(reg(x,10),reg(out,1)).
+    out_constant(yellow,reg(out,2)).
+    out_value(reg(x,9),reg(out,3)).
+    out_value(reg(in,2),reg(out,4)).
+    out_value(reg(x,8),reg(out,5)).
+    out_value(reg(y,7),reg(out,6)).
+    out_value(reg(in,4),reg(out,7)).
+    execute(try_color/7).
+label(try_color/7).
+  goal(try_color/7).
+  requires(16).
+  try_guard_else_suspend.
+  % head(try_color(Name,Color,Neighbors,Assigned,Rest,S0,S1)).
+  % guard(true).
+  activate.
+  % body(safe(Neighbors,Color,Assigned,Ok)).
+  par(4,9).
+    out_value(reg(in,3),reg(out,1)).
+    out_value(reg(in,2),reg(out,2)).
+    out_value(reg(in,4),reg(out,3)).
+    out_variable(reg(y,8),reg(out,4)).
+    spawn(safe/4).
+  % body(branch(Ok,Name,Color,Assigned,Rest,S0,S1)).
+  tail(7,9).
+    out_value(reg(y,8),reg(out,1)).
+    out_value(reg(in,1),reg(out,2)).
+    out_value(reg(in,2),reg(out,3)).
+    out_value(reg(in,4),reg(out,4)).
+    out_value(reg(in,5),reg(out,5)).
+    out_value(reg(in,6),reg(out,6)).
+    out_value(reg(in,7),reg(out,7)).
+    execute(branch/7).
+label(branch/7).
+  goal(branch/7).
+  requires(13).
+  try_guard_else(label(branch/7-2)).
+  % head(branch(ok,Name,Color,Assigned,Rest,S0,S1)).
+    check_constant(ok,reg(in,1)).
+  % guard(true).
+  activate.
+  % body(search(Rest,[c(Name,Color)|Assigned],S0,S1)).
+  tail(4,9).
+    out_value(reg(in,5),reg(out,1)).
+    out_list(reg(out,2)).
+      write_structure(c/2).
+      write_value(reg(in,2)).
+      write_value(reg(in,3)).
+      write_value(reg(in,4)).
+    out_value(reg(in,6),reg(out,3)).
+    out_value(reg(in,7),reg(out,4)).
+    execute(search/4).
+label(branch/7-2).
+  try_guard_else_suspend.
+  % head(branch(ng,_,_,_,_,S0,S1)).
+    check_constant(ng,reg(in,1)).
+  % guard(true).
+  activate.
+  % body(S0=S1).
+    get_value(reg(in,7),reg(in,6)).
+  proceed.
+label(safe/4).
+  goal(safe/4).
+  requires(12).
+  try_guard_else(label(safe/4-2)).
+  % head(safe([],_,_,Ok)).
+    check_nil(reg(in,1)).
+  % guard(true).
+  activate.
+  % body(Ok=ok).
+    get_constant(ok,reg(in,4)).
+  proceed.
+label(safe/4-2).
+  try_guard_else_suspend.
+  % head(safe([Nb|Nbs],Color,Assigned,Ok)).
+    check_list(reg(in,1)).
+      read_variable(reg(x,5)).
+      read_variable(reg(x,6)).
+  % guard(true).
+  activate.
+  % body(lookup_color(Nb,Assigned,NbColor)).
+  par(3,7).
+    out_value(reg(x,5),reg(out,1)).
+    out_value(reg(in,3),reg(out,2)).
+    out_variable(reg(y,5),reg(out,3)).
+    spawn(lookup_color/3).
+  % body(check_diff(Color,NbColor,Nbs,Assigned,Ok)).
+  tail(5,7).
+    out_value(reg(in,2),reg(out,1)).
+    out_value(reg(y,5),reg(out,2)).
+    out_value(reg(x,6),reg(out,3)).
+    out_value(reg(in,3),reg(out,4)).
+    out_value(reg(in,4),reg(out,5)).
+    execute(check_diff/5).
+label(check_diff/5).
+  goal(check_diff/5).
+  requires(11).
+  try_guard_else(label(check_diff/5-2)).
+  % head(check_diff(C1,C2,_,_,Ok)).
+  % guard(C1==C2).
+  seq(2,7).
+    out_value(reg(in,1),reg(out,1)).
+    out_value(reg(in,2),reg(out,2)).
+    call((==)/2).
+  activate.
+  % body(Ok=ng).
+    get_constant(ng,reg(in,5)).
+  proceed.
+label(check_diff/5-2).
+  otherwise.
+  % head(check_diff(C1,_,Nbs,Assigned,Ok)).
+  % guard(true).
+  activate.
+  % body(safe(Nbs,C1,Assigned,Ok)).
+  tail(4,7).
+    out_value(reg(in,3),reg(out,1)).
+    out_value(reg(in,1),reg(out,2)).
+    out_value(reg(in,4),reg(out,3)).
+    out_value(reg(in,5),reg(out,4)).
+    execute(safe/4).
+label(lookup_color/3).
+  goal(lookup_color/3).
+  requires(9).
+  try_guard_else(label(lookup_color/3-2)).
+  % head(lookup_color(_,[],C)).
+    check_nil(reg(in,2)).
+  % guard(true).
+  activate.
+  % body(C=none).
+    get_constant(none,reg(in,3)).
+  proceed.
+label(lookup_color/3-2).
+  try_guard_else(label(lookup_color/3-3)).
+  % head(lookup_color(Target,[c(Name,Col)|_],C)).
+    check_list(reg(in,2)).
+      read_structure(c/2).
+      read_variable(reg(x,5)).
+      read_variable(reg(x,4)).
+      read_void.
+  % guard(Target==Name).
+  seq(2,6).
+    out_value(reg(in,1),reg(out,1)).
+    out_value(reg(x,5),reg(out,2)).
+    call((==)/2).
+  activate.
+  % body(C=Col).
+    get_value(reg(x,4),reg(in,3)).
+  proceed.
+label(lookup_color/3-3).
+  otherwise.
+  % head(lookup_color(Target,[_|Rest],C)).
+    check_list(reg(in,2)).
+      read_void.
+      read_variable(reg(x,4)).
+  % guard(true).
+  activate.
+  % body(lookup_color(Target,Rest,C)).
+  tail(3,6).
+    out_value(reg(in,1),reg(out,1)).
+    out_value(reg(x,4),reg(out,2)).
+    out_value(reg(in,3),reg(out,3)).
+    execute(lookup_color/3).
+label(printstream/2).
+  goal(printstream/2).
+  requires(9).
+  try_guard_else(label(printstream/2-2)).
+  % head(printstream([],Stream-Stream2)).
+    check_nil(reg(in,1)).
+    check_structure((-)/2,reg(in,2)).
+      read_variable(reg(x,3)).
+      read_variable(reg(x,4)).
+  % guard(true).
+  activate.
+  % body(Stream=Stream2).
+    get_value(reg(x,4),reg(x,3)).
+  proceed.
+label(printstream/2-2).
+  try_guard_else_suspend.
+  % head(printstream([Sol|Sols],Stream-Stream2)).
+    check_list(reg(in,1)).
+      read_variable(reg(x,5)).
+      read_variable(reg(x,3)).
+    check_structure((-)/2,reg(in,2)).
+      read_variable(reg(x,6)).
+      read_variable(reg(x,4)).
+  % guard(true).
+  activate.
+  % body(Stream=[write(Sol),nl|Stream1]).
+    get_list(reg(x,6)).
+      unify_structure(write/1).
+      unify_value(reg(x,5)).
+      unify_list.
+      unify_constant(nl).
+      unify_variable(reg(x,5)).
+  % body(printstream(Sols,Stream1-Stream2)).
+  tail(2,7).
+    out_value(reg(x,3),reg(out,1)).
+    out_structure((-)/2,reg(out,2)).
+      write_value(reg(x,5)).
+      write_value(reg(x,4)).
+    execute(printstream/2).
+label(main/1).
+  goal(main/1).
+  requires(6).
+  try_guard_else_suspend.
+  % head(main(_)).
+  % guard(true).
+  activate.
+  % body(coloring(Sols)).
+  par(1,3).
+    out_variable(reg(y,2),reg(out,1)).
+    spawn(coloring/1).
+  % body(outstream(Stream)).
+  par(1,4).
+    out_variable(reg(y,3),reg(out,1)).
+    spawn(outstream/1).
+  % body(printstream(Sols,Stream-[])).
+  tail(2,4).
+    out_value(reg(y,2),reg(out,1)).
+    out_structure((-)/2,reg(out,2)).
+      write_value(reg(y,3)).
+      write_nil.
+    execute(printstream/2).
